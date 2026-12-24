@@ -61,29 +61,30 @@ Set fx:id for each button (e.g., depositButton, withdrawButton, etc.)._
 Steps to Set Up Yugabyte Cloud
 Ensure Your Database Has a users Table Run the following SQL script to create the users table if it doesn't already exist:
 
-sql
-Copy code
+```sql
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL
 );
-Update Database Credentials Replace the placeholders in the code:
+```
 
-<your-yugabyte-cloud-host>: Your YugabyteDB instance hostname.
-<your-database-name>: Name of the database.
-<your-username>: Your database username.
-<your-password>: Your database password.
-Using JDBC Driver
+## Database configuration
+
+Set `DB_URL`, `DB_USER` and `DB_PASSWORD` in the environment of the Java process. Include your provider's TLS settings in the JDBC URL. See the [repository setup guide](../../../../README.md#database-configuration). Keep credentials out of source code and version control.
+
+Use synthetic data only. This example stores application passwords as plain text.
+
+## JDBC driver
 Ensure your project has the PostgreSQL JDBC driver for connecting to YugabyteDB. Add this to your Maven pom.xml file:
 
-xml
-Copy code
+```xml
 <dependency>
     <groupId>org.postgresql</groupId>
     <artifactId>postgresql</artifactId>
     <version>42.6.0</version>
 </dependency>
+```
 Test the Sign-Up Workflow
 Launch your app.
 Navigate to the sign-up screen.
