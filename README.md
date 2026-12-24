@@ -1,4 +1,7 @@
-# Learn-Java
-CIS 254
+# Java programming exercises
 
-https://greenteapress.com/wp/think-java-2e/ - book
+Coursework and practice programs for CIS 254.
+
+## Course reference
+
+[Think Java, 2nd edition](https://greenteapress.com/wp/think-java-2e/) by Allen Downey and Chris Mayfield.
