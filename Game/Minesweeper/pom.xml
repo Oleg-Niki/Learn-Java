@@ -30,7 +30,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.6.0</version> <!-- Ensure this matches the latest version -->
+            <version>42.7.15</version> <!-- Ensure this matches the latest version -->
         </dependency>
 
     </dependencies>
@@ -48,5 +48,3 @@
         </plugins>
     </build>
 </project>
-
-
