@@ -15,9 +15,9 @@ import java.sql.SQLException;
 
 public class SignUpController {
     //database address and credentials
-    private final String DATABASE_URL = "jdbc:postgresql://us-west-1.97ec9ded-3d43-498d-b5ab-59bf6e92effa.aws.yugabyte.cloud:5433/yugabyte?ssl=true&sslmode=require";
-    private final String DATABASE_USER = "db_admin";
-    private final String DATABASE_PASSWORD = "securepassword";
+    private final String DATABASE_URL = java.util.Objects.requireNonNull(System.getenv("DB_URL"), "Set DB_URL");
+    private final String DATABASE_USER = java.util.Objects.requireNonNull(System.getenv("DB_USER"), "Set DB_USER");
+    private final String DATABASE_PASSWORD = java.util.Objects.requireNonNull(System.getenv("DB_PASSWORD"), "Set DB_PASSWORD");
 
     @FXML
     private TextField usernameField;

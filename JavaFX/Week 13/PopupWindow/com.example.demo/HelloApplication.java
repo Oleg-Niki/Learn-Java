@@ -7,7 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.io.FileInputStream;
+
 import java.io.IOException;
 import java.sql.Connection;
 
@@ -15,7 +15,6 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Properties;
 
 public class HelloApplication extends Application {
     @Override
@@ -40,30 +39,9 @@ public class HelloApplication extends Application {
     public static void main(String[] args) {
         launch();
 
-        Properties props = new Properties();
-        try {
-            // Load the app.properties file
-            FileInputStream fis = new FileInputStream("src/main/resources/com/example/demo/app.properties");
-            props.load(fis);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Retrieve the properties
-        String host = props.getProperty("host");
-        String port = props.getProperty("port");
-        String database = props.getProperty("database");
-        String dbUser = props.getProperty("dbUser");
-        String dbPassword = props.getProperty("dbPassword");
-        String sslMode = props.getProperty("sslMode");
-        String sslRootCert = props.getProperty("sslRootCert");
-
-        // JDBC connection URL
-        String url = "jdbc:postgresql://" + host + ":" + port + "/" + database + "?ssl=" + sslMode;
-
-        if (sslMode.equals("require")) {
-            url += "&sslrootcert=" + sslRootCert;
-        }
+        String url = java.util.Objects.requireNonNull(System.getenv("DB_URL"), "Set DB_URL");
+        String dbUser = java.util.Objects.requireNonNull(System.getenv("DB_USER"), "Set DB_USER");
+        String dbPassword = java.util.Objects.requireNonNull(System.getenv("DB_PASSWORD"), "Set DB_PASSWORD");
 
         try {
             // Establish connection

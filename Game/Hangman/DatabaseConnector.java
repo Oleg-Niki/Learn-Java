@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseConnector {
-    private static final String DB_URL = "jdbc:postgresql://us-west-1.97ec9ded-3d43-498d-b5ab-59bf6e92effa.aws.yugabyte.cloud:5433/yugabyte";
-    private static final String DB_USER = "db_admin";
-    private static final String DB_PASSWORD = "securepassword";
+    private static final String DB_URL = java.util.Objects.requireNonNull(System.getenv("DB_URL"), "Set DB_URL");
+    private static final String DB_USER = java.util.Objects.requireNonNull(System.getenv("DB_USER"), "Set DB_USER");
+    private static final String DB_PASSWORD = java.util.Objects.requireNonNull(System.getenv("DB_PASSWORD"), "Set DB_PASSWORD");
 
     // Get a database connection
     public Connection getConnection() {

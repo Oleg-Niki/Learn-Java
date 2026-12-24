@@ -7,9 +7,9 @@ import java.sql.SQLException;
 public class BankAccountApp {
 
     // JDBC URL, username, and password
-    private static final String URL = "jdbc:postgresql://us-west-1.97ec9ded-3d43-498d-b5ab-59bf6e92effa.aws.yugabyte.cloud:5433/yugabyte";
-    private static final String USER = "db_admin";
-    private static final String PASSWORD = "securepassword";  // Change to your password
+    private static final String URL = java.util.Objects.requireNonNull(System.getenv("DB_URL"), "Set DB_URL");
+    private static final String USER = java.util.Objects.requireNonNull(System.getenv("DB_USER"), "Set DB_USER");
+    private static final String PASSWORD = java.util.Objects.requireNonNull(System.getenv("DB_PASSWORD"), "Set DB_PASSWORD");
 
     public static void main(String[] args) {
         // Example usage of the method
